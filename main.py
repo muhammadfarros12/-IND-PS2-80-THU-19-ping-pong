@@ -52,6 +52,9 @@ ball = GameSprite('tenis_ball.png', 250, 300, 50, 50, 5)
 
 clock = time.Clock()
 
+speed_x = 3
+speed_y = 3
+
 game = True 
 
 while game:
@@ -67,6 +70,20 @@ while game:
 
     p1.move_p1()
     p2.move_p2()
+
+    # bola bergerak diawal
+    ball.rect.x += speed_x
+    ball.rect.y += speed_y
+
+    # jika bola tabrakan dengan area dibawah dan area diatas maka akan dipantulkan
+    if ball.rect.y > height - 50 or ball.rect.y < 0:
+        speed_y *= -1
+
+    # bola akan dipantulkan ketika tabrakan padel/racket
+    if sprite.collide_rect(p1, ball) or sprite.collide_rect(p2, ball):
+        speed_x *= -1 # arah di sumbu x akan di balik (3 jadi -3)
+        speed_y *= 1 
+
 
     display.update()
     clock.tick(60)
